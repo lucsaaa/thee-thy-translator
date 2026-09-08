@@ -32,12 +32,31 @@ const EXAMPLE = "I have never seen such a beautiful garden in my whole life.";
 function Index() {
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
+  const [styleId, setStyleId] = useState<StyleId>("auto");
+  const [usedStyle, setUsedStyle] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const runTranslate = useServerFn(translateToMedieval);
 
-  const translate = () => {
-    setOutput(medievalize(input || EXAMPLE));
+  const translate = async () => {
+    const text = input.trim() || EXAMPLE;
+    setLoading(true);
+    setError(null);
     setCopied(false);
+    try {
+      const res = await runTranslate({ data: { text, style: styleId } });
+      setOutput(res.text);
+      setUsedStyle(STYLES.find((s) => s.id === res.style)?.label ?? null);
+    } catch {
+      setOutput(medievalize(text));
+      setUsedStyle(null);
+      setError("The scribe hath fainted; a humble quill hath answered instead.");
+    } finally {
+      setLoading(false);
+    }
   };
+
 
   const copy = async () => {
     if (!output) return;
