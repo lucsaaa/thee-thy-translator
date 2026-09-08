@@ -204,7 +204,7 @@ function Index() {
                 <span className="pointer-events-none absolute -top-4 left-3 bg-vellum px-1 font-blackletter text-4xl text-seal">
                   V
                 </span>
-                <p className="pl-1 text-pretty text-lg leading-relaxed text-ink-soft sm:text-xl">
+                <p className="whitespace-pre-line pl-1 text-pretty text-lg leading-relaxed text-ink-soft sm:text-xl">
                   {output}
                 </p>
                 <p className="mt-4 text-right text-[11px] uppercase tracking-[0.2em] text-ink-soft/60">
