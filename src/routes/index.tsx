@@ -1,6 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { medievalize } from "@/lib/medievalize";
+import { STYLES, translateToMedieval, type StyleId } from "@/lib/translate.functions";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
