@@ -1,6 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { medievalize } from "@/lib/medievalize";
+import { STYLES, translateToMedieval, type StyleId } from "@/lib/translate.functions";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -29,12 +32,31 @@ const EXAMPLE = "I have never seen such a beautiful garden in my whole life.";
 function Index() {
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
+  const [styleId, setStyleId] = useState<StyleId>("auto");
+  const [usedStyle, setUsedStyle] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const runTranslate = useServerFn(translateToMedieval);
 
-  const translate = () => {
-    setOutput(medievalize(input || EXAMPLE));
+  const translate = async () => {
+    const text = input.trim() || EXAMPLE;
+    setLoading(true);
+    setError(null);
     setCopied(false);
+    try {
+      const res = await runTranslate({ data: { text, style: styleId } });
+      setOutput(res.text);
+      setUsedStyle(STYLES.find((s) => s.id === res.style)?.label ?? null);
+    } catch {
+      setOutput(medievalize(text));
+      setUsedStyle(null);
+      setError("The scribe hath fainted; a humble quill hath answered instead.");
+    } finally {
+      setLoading(false);
+    }
   };
+
 
   const copy = async () => {
     if (!output) return;
@@ -115,10 +137,32 @@ function Index() {
             </div>
           </section>
 
+          <section className="mt-6">
+            <p className="mb-2 text-sm text-ink-soft">Choose the voice of the scribe</p>
+            <div className="flex flex-wrap gap-2">
+              {STYLES.map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => setStyleId(s.id)}
+                  title={s.blurb}
+                  className={`rounded-sm border px-3 py-1.5 text-sm transition-colors ${
+                    styleId === s.id
+                      ? "border-seal bg-seal/10 text-seal"
+                      : "border-ink/40 text-ink-soft hover:border-ink/70 hover:text-ink"
+                  }`}
+                >
+                  {s.label}
+                </button>
+              ))}
+            </div>
+          </section>
+
           <div className="mt-6 flex justify-center">
             <button
               onClick={translate}
-              className="group inline-flex items-center gap-3 rounded-[2px] border-2 border-seal px-8 py-3 font-blackletter text-2xl leading-none text-parchment"
+              disabled={loading}
+              className="group inline-flex items-center gap-3 rounded-[2px] border-2 border-seal px-8 py-3 font-blackletter text-2xl leading-none text-parchment disabled:opacity-70"
               style={{
                 backgroundImage: "linear-gradient(180deg, #8a241a, #6a1810)",
                 boxShadow:
@@ -126,15 +170,23 @@ function Index() {
               }}
             >
               <span className="text-base leading-none">✦</span>
-              Translate
+              {loading ? "The scribe writeth…" : "Translate"}
               <span className="text-base leading-none">✦</span>
             </button>
           </div>
 
+          {error && (
+            <p className="mt-4 text-center text-sm italic text-seal">{error}</p>
+          )}
+
           {output && (
+
             <section className="mt-9 animate-inkfade" key={output}>
               <div className="mb-2 flex items-center justify-between">
-                <p className="text-sm text-ink-soft">The rendered tongue</p>
+                <p className="text-sm text-ink-soft">
+                  The rendered tongue{usedStyle ? ` — ${usedStyle}` : ""}
+                </p>
+
                 <button
                   onClick={copy}
                   className="inline-flex items-center gap-1.5 rounded-sm border border-ink/40 px-2.5 py-1 text-[11px] uppercase tracking-[0.2em] text-ink-soft hover:border-ink/70 hover:text-ink"
@@ -152,7 +204,7 @@ function Index() {
                 <span className="pointer-events-none absolute -top-4 left-3 bg-vellum px-1 font-blackletter text-4xl text-seal">
                   V
                 </span>
-                <p className="pl-1 text-pretty text-lg leading-relaxed text-ink-soft sm:text-xl">
+                <p className="whitespace-pre-line pl-1 text-pretty text-lg leading-relaxed text-ink-soft sm:text-xl">
                   {output}
                 </p>
                 <p className="mt-4 text-right text-[11px] uppercase tracking-[0.2em] text-ink-soft/60">
