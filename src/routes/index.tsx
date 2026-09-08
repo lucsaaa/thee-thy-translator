@@ -2,7 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { medievalize } from "@/lib/medievalize";
-import { STYLES, translateToMedieval, type StyleId } from "@/lib/translate.functions";
+import {
+  STYLES,
+  LENGTHS,
+  translateToMedieval,
+  type StyleId,
+  type LengthId,
+} from "@/lib/translate.functions";
 
 
 export const Route = createFileRoute("/")({
@@ -33,6 +39,7 @@ function Index() {
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
   const [styleId, setStyleId] = useState<StyleId>("auto");
+  const [lengthId, setLengthId] = useState<LengthId>("medium");
   const [usedStyle, setUsedStyle] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -45,7 +52,9 @@ function Index() {
     setError(null);
     setCopied(false);
     try {
-      const res = await runTranslate({ data: { text, style: styleId } });
+      const res = await runTranslate({
+        data: { text, style: styleId, length: lengthId },
+      });
       setOutput(res.text);
       setUsedStyle(STYLES.find((s) => s.id === res.style)?.label ?? null);
     } catch {
@@ -153,6 +162,27 @@ function Index() {
                   }`}
                 >
                   {s.label}
+                </button>
+              ))}
+            </div>
+          </section>
+
+          <section className="mt-6">
+            <p className="mb-2 text-sm text-ink-soft">How long a tale?</p>
+            <div className="flex flex-wrap gap-2">
+              {LENGTHS.map((l) => (
+                <button
+                  key={l.id}
+                  type="button"
+                  onClick={() => setLengthId(l.id)}
+                  title={l.blurb}
+                  className={`rounded-sm border px-3 py-1.5 text-sm transition-colors ${
+                    lengthId === l.id
+                      ? "border-seal bg-seal/10 text-seal"
+                      : "border-ink/40 text-ink-soft hover:border-ink/70 hover:text-ink"
+                  }`}
+                >
+                  {l.label}
                 </button>
               ))}
             </div>
