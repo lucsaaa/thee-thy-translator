@@ -137,10 +137,32 @@ function Index() {
             </div>
           </section>
 
+          <section className="mt-6">
+            <p className="mb-2 text-sm text-ink-soft">Choose the voice of the scribe</p>
+            <div className="flex flex-wrap gap-2">
+              {STYLES.map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => setStyleId(s.id)}
+                  title={s.blurb}
+                  className={`rounded-sm border px-3 py-1.5 text-sm transition-colors ${
+                    styleId === s.id
+                      ? "border-seal bg-seal/10 text-seal"
+                      : "border-ink/40 text-ink-soft hover:border-ink/70 hover:text-ink"
+                  }`}
+                >
+                  {s.label}
+                </button>
+              ))}
+            </div>
+          </section>
+
           <div className="mt-6 flex justify-center">
             <button
               onClick={translate}
-              className="group inline-flex items-center gap-3 rounded-[2px] border-2 border-seal px-8 py-3 font-blackletter text-2xl leading-none text-parchment"
+              disabled={loading}
+              className="group inline-flex items-center gap-3 rounded-[2px] border-2 border-seal px-8 py-3 font-blackletter text-2xl leading-none text-parchment disabled:opacity-70"
               style={{
                 backgroundImage: "linear-gradient(180deg, #8a241a, #6a1810)",
                 boxShadow:
@@ -148,12 +170,17 @@ function Index() {
               }}
             >
               <span className="text-base leading-none">✦</span>
-              Translate
+              {loading ? "The scribe writeth…" : "Translate"}
               <span className="text-base leading-none">✦</span>
             </button>
           </div>
 
+          {error && (
+            <p className="mt-4 text-center text-sm italic text-seal">{error}</p>
+          )}
+
           {output && (
+
             <section className="mt-9 animate-inkfade" key={output}>
               <div className="mb-2 flex items-center justify-between">
                 <p className="text-sm text-ink-soft">The rendered tongue</p>
