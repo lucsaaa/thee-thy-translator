@@ -19,6 +19,16 @@
  */
 
 @theme inline {
+  --font-blackletter: "UnifrakturMaguntia", cursive;
+  --font-book: "EB Garamond", serif;
+  --color-parchment: var(--parchment);
+  --color-parchment-deep: var(--parchment-deep);
+  --color-vellum: var(--vellum);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ferrule: var(--ferrule);
+  --color-seal: var(--seal);
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -62,9 +72,19 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --radius: 0.125rem;
+
+  --parchment: oklch(0.882 0.048 79.5);
+  --parchment-deep: oklch(0.83 0.068 79.2);
+  --vellum: oklch(0.928 0.041 84.5);
+  --ink: oklch(0.253 0.036 62.3);
+  --ink-soft: oklch(0.359 0.049 63.8);
+  --ferrule: oklch(0.489 0.061 66.5);
+  --seal: oklch(0.36 0.132 32.1);
+
+  --background: var(--parchment-deep);
+  --foreground: var(--ink);
+
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.129 0.042 264.695);
   --popover: oklch(1 0 0);
@@ -141,4 +161,25 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+}
+
+@layer base {
+  body {
+    font-family: var(--font-book);
+    background-color: var(--parchment-deep);
+    color: var(--ink);
+    background-image:
+      radial-gradient(circle at 18% 12%, oklch(0.489 0.061 66.5 / 0.16) 0, transparent 42%),
+      radial-gradient(circle at 85% 78%, oklch(0.38 0.05 60 / 0.2) 0, transparent 46%),
+      radial-gradient(circle at 60% 30%, oklch(0.96 0.03 90 / 0.35) 0, transparent 55%);
+  }
+}
+
+@keyframes inkfade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@utility animate-inkfade {
+  animation: inkfade 1.1s ease-out both;
 }
