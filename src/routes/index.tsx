@@ -183,7 +183,10 @@ function Index() {
 
             <section className="mt-9 animate-inkfade" key={output}>
               <div className="mb-2 flex items-center justify-between">
-                <p className="text-sm text-ink-soft">The rendered tongue</p>
+                <p className="text-sm text-ink-soft">
+                  The rendered tongue{usedStyle ? ` — ${usedStyle}` : ""}
+                </p>
+
                 <button
                   onClick={copy}
                   className="inline-flex items-center gap-1.5 rounded-sm border border-ink/40 px-2.5 py-1 text-[11px] uppercase tracking-[0.2em] text-ink-soft hover:border-ink/70 hover:text-ink"
