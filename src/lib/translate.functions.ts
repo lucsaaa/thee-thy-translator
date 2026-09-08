@@ -106,6 +106,9 @@ export const translateToMedieval = createServerFn({ method: "POST" })
           ] as Exclude<StyleId, "auto">)
         : (data.style as Exclude<StyleId, "auto">);
 
+    const length: LengthId =
+      data.length && data.length in LENGTH_PROMPTS ? (data.length as LengthId) : "medium";
+
     const gateway = createLovableAiGatewayProvider(key);
 
     const result = streamText({
@@ -116,12 +119,14 @@ export const translateToMedieval = createServerFn({ method: "POST" })
         "Use thee, thou, thy, thine, forsooth, verily, prithee, good sir, fair lady, mayhap.",
         "Translate modern things into medieval equivalents (phone = speaking stone, car = horseless carriage, wifi = invisible aether).",
         "Be genuinely funny and absurd, but keep the original meaning recognisable.",
-        "Answer in 1-6 sentences (or the requested verses). Output ONLY the translated text, no preamble, no quotes, no explanations.",
+        "Output ONLY the translated text, no preamble, no quotes, no explanations.",
         STYLE_PROMPTS[chosen],
+        LENGTH_PROMPTS[length],
       ].join(" "),
       prompt: data.text,
     });
 
     const text = await result.text;
-    return { text: text.trim(), style: chosen };
+    return { text: text.trim(), style: chosen, length };
   });
+
