@@ -167,6 +167,27 @@ function Index() {
             </div>
           </section>
 
+          <section className="mt-6">
+            <p className="mb-2 text-sm text-ink-soft">How long a tale?</p>
+            <div className="flex flex-wrap gap-2">
+              {LENGTHS.map((l) => (
+                <button
+                  key={l.id}
+                  type="button"
+                  onClick={() => setLengthId(l.id)}
+                  title={l.blurb}
+                  className={`rounded-sm border px-3 py-1.5 text-sm transition-colors ${
+                    lengthId === l.id
+                      ? "border-seal bg-seal/10 text-seal"
+                      : "border-ink/40 text-ink-soft hover:border-ink/70 hover:text-ink"
+                  }`}
+                >
+                  {l.label}
+                </button>
+              ))}
+            </div>
+          </section>
+
           <div className="mt-6 flex justify-center">
             <button
               onClick={translate}
