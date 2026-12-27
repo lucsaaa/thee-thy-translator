@@ -1,26 +1,26 @@
 # Ye Olde Translator
 
-can you create a very funny website for me, where i just have to write an english text and it translates to a very middle age text, with ladys and sir and thy and thee and so much funs liek that
+You write normal English, it gives you back very middle age English.
 
-This project was built with [Lovable](https://lovable.dev).
+**[Try it here](https://thee-thy-translator.lovable.app)**
 
-**Live app**: https://thee-thy-translator.lovable.app
+![The translator page](docs/translator.jpg)
 
-## Build with Lovable
+My brief for this one, word for word:
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/44615f41-3e5c-484e-bbd5-8073c6a04b7a).
+> can you create a very funny website for me, where i just have to write an english text and it translates to a very middle age text, with ladys and sir and thy and thee and so much funs liek that
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+And I got it. 20 voices, from Noble Knight and Plague Doctor to Bog Witch and Muddy Peasant, in three lengths: A Whisper, A Scroll or An Epic.
 
-## Development
+## How it is made
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Built with [Lovable](https://lovable.dev) (TanStack Start, TypeScript, Tailwind). The translating is done by an AI model on the server.
+
+To run it yourself you need Node.js:
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
 npm i
 npm run dev
 ```
+
+The translate button also needs your own Lovable AI key.
