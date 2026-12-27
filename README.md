@@ -10,7 +10,7 @@ My brief for this one, word for word:
 
 > can you create a very funny website for me, where i just have to write an english text and it translates to a very middle age text, with ladys and sir and thy and thee and so much funs liek that
 
-And I got it. 20 voices, from Noble Knight and Plague Doctor to Bog Witch and Muddy Peasant, in three lengths: A Whisper, A Scroll or An Epic.
+And I got it. 19 voices, from Noble Knight and Plague Doctor to Bog Witch and Muddy Peasant, in three lengths: A Whisper, A Scroll or An Epic.
 
 ## How it is made
 
